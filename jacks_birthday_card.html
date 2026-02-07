@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Jack! 🎂</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(to bottom, #87CEEB, #E0F6FF);
+            font-family: Georgia, serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .birthday-header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeIn 1.5s ease-in;
+        }
+        
+        .birthday-header h1 {
+            font-size: 3em;
+            color: #C41E3A;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin: 10px 0;
+            animation: bounce 2s infinite;
+        }
+        
+        .birthday-header p {
+            font-size: 1.5em;
+            color: #2C3E50;
+            font-style: italic;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .balloons {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .balloon {
+            position: absolute;
+            width: 40px;
+            height: 50px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .balloon:before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            width: 2px;
+            height: 60px;
+            background: #333;
+            transform: translateX(-50%);
+        }
+        
+        .balloon-1 { left: 5%; top: 20%; background: #FF6B6B; animation-delay: 0s; }
+        .balloon-2 { left: 15%; top: 40%; background: #4ECDC4; animation-delay: 1s; }
+        .balloon-3 { right: 5%; top: 30%; background: #FFD93D; animation-delay: 2s; }
+        .balloon-4 { right: 15%; top: 50%; background: #95E1D3; animation-delay: 0.5s; }
+        .balloon-5 { left: 50%; top: 10%; background: #F38181; animation-delay: 1.5s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 20px;
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-button {
+            padding: 12px 24px;
+            border: none;
+            background: #4ECDC4;
+            color: white;
+            font-family: Georgia, serif;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .tab-button:hover {
+            background: #45b7aa;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .tab-button.active {
+            background: #C41E3A;
+        }
+        
+        .scene {
+            display: none;
+        }
+        
+        .scene.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        h2 {
+            text-align: center;
+            color: #2C3E50;
+            margin-top: 0;
+        }
+        
+        .audio-controls {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        audio {
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .birthday-message {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            position: absolute;
+            animation: confetti-fall 3s linear infinite;
+        }
+        
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="balloons">
+        <div class="balloon balloon-1"></div>
+        <div class="balloon balloon-2"></div>
+        <div class="balloon balloon-3"></div>
+        <div class="balloon balloon-4"></div>
+        <div class="balloon balloon-5"></div>
+    </div>
+
+    <div class="birthday-header">
+        <h1>🎂 Happy Birthday Jack! 🎂</h1>
+        <p>A Tyrolean Celebration</p>
+    </div>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-button active" onclick="showScene('musicians')">🎵 The Musicians</button>
+            <button class="tab-button" onclick="showScene('toboggan')">🎿 The Toboggan Tale</button>
+        </div>
+
+        <div class="audio-controls">
+            <p style="margin: 0 0 10px 0; font-weight: bold;">🎵 Traditional Tyrolean Folk Music 🎵</p>
+            <audio id="tyroleanMusic" controls loop crossorigin="anonymous">
+                <source src="https://dn720306.ca.archive.org/0/items/lp_tyrolean-music-of-austria_various/disc1/02.01.%20Tirolerbuam%20%28The%20Tyrol%20Boys%29.mp3" type="audio/mpeg">
+                <source src="https://archive.org/download/lp_tyrolean-music-of-austria_various/disc1/02.01.%20Tirolerbuam%20%28The%20Tyrol%20Boys%29.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+            <p style="font-size: 12px; color: #666; margin-top: 10px;">
+                <em>Note: If the audio doesn't play, try clicking the play button or <a href="https://dn720306.ca.archive.org/0/items/lp_tyrolean-music-of-austria_various/disc1/02.01.%20Tirolerbuam%20%28The%20Tyrol%20Boys%29.mp3" target="_blank">open the music file directly</a>.</em>
+            </p>
+        </div>
+
+        <!-- Musicians Scene -->
+        <div id="musicians-scene" class="scene active">
+            <h2>🎵 Eight Alpine Musicians 🎶</h2>
+            
+            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E0F6FF;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="mountainGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#D4E7F5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFFFFF;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="meadowGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#90EE90;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#228B22;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <rect width="800" height="600" fill="url(#skyGradient)"/>
+  <path d="M 0 200 L 200 100 L 400 180 L 600 80 L 800 200 L 800 600 L 0 600 Z" fill="url(#mountainGradient)" opacity="0.7"/>
+  <path d="M 0 280 L 150 180 L 350 240 L 550 160 L 750 260 L 800 600 L 0 600 Z" fill="url(#mountainGradient)" opacity="0.85"/>
+  <path d="M 0 380 L 800 380 L 800 600 L 0 600 Z" fill="url(#meadowGradient)"/>
+  
+  <circle cx="120" cy="420" r="3" fill="#FF69B4"/>
+  <circle cx="280" cy="450" r="3" fill="#FFD700"/>
+  <circle cx="450" cy="430" r="3" fill="#FF69B4"/>
+  <circle cx="620" cy="460" r="3" fill="#9370DB"/>
+  <circle cx="180" cy="480" r="3" fill="#FFD700"/>
+  <circle cx="350" cy="490" r="3" fill="#FF69B4"/>
+  <circle cx="550" cy="470" r="3" fill="#9370DB"/>
+  <circle cx="700" cy="445" r="3" fill="#FFD700"/>
+  
+  <g id="tree1" transform="translate(60, 480)">
+    <polygon points="0,-50 -18,-12 -12,-12 -24,25 24,25 12,-12 18,-12" fill="#2D5016"/>
+    <rect x="-4" y="25" width="8" height="20" fill="#4A3728"/>
+  </g>
+  
+  <g id="tree2" transform="translate(740, 490)">
+    <polygon points="0,-45 -16,-10 -10,-10 -20,22 20,22 10,-10 16,-10" fill="#2D5016"/>
+    <rect x="-4" y="22" width="8" height="18" fill="#4A3728"/>
+  </g>
+  
+  <text x="400" y="50" font-family="Georgia, serif" font-size="16" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Eight Merry Musicians of the Alps</text>
+  <text x="400" y="75" font-family="Georgia, serif" font-size="13" fill="#2C3E50" text-anchor="middle">In meadows green beneath the mountain peaks,</text>
+  <text x="400" y="93" font-family="Georgia, serif" font-size="13" fill="#2C3E50" text-anchor="middle">Eight souls unite with instruments so bright,</text>
+  <text x="400" y="111" font-family="Georgia, serif" font-size="13" fill="#2C3E50" text-anchor="middle">Their joyful songs and yodeling techniques—</text>
+  <text x="400" y="129" font-family="Georgia, serif" font-size="13" fill="#2C3E50" text-anchor="middle">Fill Tyrolean valleys with pure delight!</text>
+  
+  <!-- Musician 1: Small Girl with Flute -->
+  <g id="musician1">
+    <circle cx="80" cy="345" r="12" fill="#FFD6A5"/>
+    <path d="M 70 345 Q 65 355, 68 365" stroke="#8B4513" stroke-width="4" fill="none"/>
+    <path d="M 90 345 Q 95 355, 92 365" stroke="#8B4513" stroke-width="4" fill="none"/>
+    <path d="M 80 357 L 65 380 L 95 380 Z" fill="#FF1493"/>
+    <ellipse cx="80" cy="365" rx="15" ry="18" fill="#FFD700"/>
+    <line x1="70" y1="365" x2="60" y2="355" stroke="#FFD6A5" stroke-width="4"/>
+    <line x1="90" y1="365" x2="100" y2="355" stroke="#FFD6A5" stroke-width="4"/>
+    <line x1="73" y1="380" x2="73" y2="405" stroke="#FFFFFF" stroke-width="5"/>
+    <line x1="87" y1="380" x2="87" y2="405" stroke="#FFFFFF" stroke-width="5"/>
+    <rect x="55" y="353" width="45" height="4" fill="#C0C0C0" rx="2"/>
+    <circle cx="65" cy="355" r="1.5" fill="#000"/>
+    <circle cx="75" cy="355" r="1.5" fill="#000"/>
+    <circle cx="85" cy="355" r="1.5" fill="#000"/>
+    <path d="M 75 350 Q 80 353, 85 350" stroke="#000" stroke-width="1.2" fill="none"/>
+  </g>
+  
+  <!-- Musician 2: Man with Accordion -->
+  <g id="musician2">
+    <circle cx="170" cy="320" r="15" fill="#FFD6A5"/>
+    <ellipse cx="170" cy="310" rx="18" ry="8" fill="#2D5016"/>
+    <rect x="162" y="305" width="16" height="6" fill="#8B4513"/>
+    <circle cx="170" cy="305" r="3" fill="#FF0000"/>
+    <ellipse cx="170" cy="350" rx="20" ry="28" fill="#8B4513"/>
+    <rect x="160" y="335" width="20" height="30" fill="#C8102E"/>
+    <line x1="150" y1="345" x2="135" y2="355" stroke="#FFD6A5" stroke-width="6"/>
+    <line x1="190" y1="345" x2="205" y2="355" stroke="#FFD6A5" stroke-width="6"/>
+    <line x1="162" y1="378" x2="162" y2="410" stroke="#2C3E50" stroke-width="7"/>
+    <line x1="178" y1="378" x2="178" y2="410" stroke="#2C3E50" stroke-width="7"/>
+    <rect x="135" y="345" width="35" height="30" fill="#DC143C" rx="3"/>
+    <rect x="170" y="345" width="35" height="30" fill="#8B0000" rx="3">
+      <animate attributeName="width" values="35;25;35" dur="1.5s" repeatCount="indefinite"/>
+    </rect>
+    <line x1="145" y1="350" x2="145" y2="370" stroke="#FFD700" stroke-width="1"/>
+    <line x1="150" y1="350" x2="150" y2="370" stroke="#FFD700" stroke-width="1"/>
+    <line x1="155" y1="350" x2="155" y2="370" stroke="#FFD700" stroke-width="1"/>
+    <line x1="160" y1="350" x2="160" y2="370" stroke="#FFD700" stroke-width="1"/>
+    <path d="M 165 325 Q 170 330, 175 325" stroke="#000" stroke-width="1.5" fill="none"/>
+  </g>
+  
+  <!-- Musician 3: Medium Girl with Guitar -->
+  <g id="musician3">
+    <circle cx="270" cy="330" r="14" fill="#FFD6A5"/>
+    <ellipse cx="270" cy="335" rx="20" ry="15" fill="#654321"/>
+    <rect x="265" y="320" width="10" height="4" fill="#FF69B4"/>
+    <path d="M 270 344 L 250 385 L 290 385 Z" fill="#9370DB"/>
+    <ellipse cx="270" cy="360" rx="18" ry="24" fill="#FFD700"/>
+    <line x1="252" y1="360" x2="235" y2="375" stroke="#FFD6A5" stroke-width="5"/>
+    <line x1="288" y1="360" x2="300" y2="380" stroke="#FFD6A5" stroke-width="5"/>
+    <line x1="262" y1="385" x2="262" y2="415" stroke="#FFFFFF" stroke-width="6"/>
+    <line x1="278" y1="385" x2="278" y2="415" stroke="#FFFFFF" stroke-width="6"/>
+    <ellipse cx="250" cy="380" rx="14" ry="23" fill="#8B4513"/>
+    <ellipse cx="250" cy="380" rx="9" ry="18" fill="#DEB887"/>
+    <rect x="236" y="350" width="5" height="35" fill="#654321"/>
+    <line x1="243" y1="370" x2="243" y2="390" stroke="#FFD700" stroke-width="0.5"/>
+    <line x1="246" y1="370" x2="246" y2="390" stroke="#FFD700" stroke-width="0.5"/>
+    <line x1="249" y1="370" x2="249" y2="390" stroke="#FFD700" stroke-width="0.5"/>
+    <circle cx="300" cy="380" r="4" fill="#FFD6A5">
+      <animate attributeName="cx" values="300;305;300" dur="1s" repeatCount="indefinite"/>
+    </circle>
+    <path d="M 265 337 Q 270 342, 275 337" stroke="#000" stroke-width="1.3" fill="none"/>
+  </g>
+  
+  <!-- Musician 4: Boy with Long Hair playing Violin -->
+  <g id="musician4">
+    <circle cx="360" cy="325" r="15" fill="#FFD6A5"/>
+    <path d="M 350 320 Q 345 330, 348 345" stroke="#2C3E50" stroke-width="5" fill="none"/>
+    <path d="M 370 320 Q 375 330, 372 345" stroke="#2C3E50" stroke-width="5" fill="none"/>
+    <path d="M 360 320 Q 360 335, 360 345" stroke="#2C3E50" stroke-width="4" fill="none"/>
+    <ellipse cx="360" cy="315" rx="12" ry="6" fill="#2D5016"/>
+    <ellipse cx="360" cy="355" rx="20" ry="28" fill="#228B22"/>
+    <rect x="350" y="340" width="20" height="30" fill="#4169E1"/>
+    <line x1="340" y1="350" x2="320" y2="350" stroke="#FFD6A5" stroke-width="6"/>
+    <line x1="380" y1="350" x2="400" y2="340" stroke="#FFD6A5" stroke-width="6"/>
+    <line x1="352" y1="383" x2="352" y2="415" stroke="#654321" stroke-width="7"/>
+    <line x1="368" y1="383" x2="368" y2="415" stroke="#654321" stroke-width="7"/>
+    <ellipse cx="330" cy="350" rx="8" ry="15" fill="#8B4513"/>
+    <rect x="325" y="330" width="3" height="25" fill="#654321"/>
+    <line x1="400" y1="340" x2="340" y2="355" stroke="#654321" stroke-width="2">
+      <animate attributeName="x1" values="400;405;400" dur="1.2s" repeatCount="indefinite"/>
+      <animate attributeName="y1" values="340;335;340" dur="1.2s" repeatCount="indefinite"/>
+    </line>
+    <path d="M 355 330 Q 360 335, 365 330" stroke="#000" stroke-width="1.5" fill="none"/>
+  </g>
+  
+  <!-- Musician 5: Man with Alphorn -->
+  <g id="musician5">
+    <circle cx="460" cy="310" r="15" fill="#FFD6A5"/>
+    <ellipse cx="460" cy="300" rx="18" ry="8" fill="#654321"/>
+    <rect x="452" y="295" width="16" height="6" fill="#8B4513"/>
+    <circle cx="460" cy="295" r="3" fill="#32CD32"/>
+    <ellipse cx="460" cy="340" rx="20" ry="28" fill="#4169E1"/>
+    <rect x="450" y="325" width="20" height="30" fill="#FFD700"/>
+    <line x1="440" y1="335" x2="410" y2="360" stroke="#FFD6A5" stroke-width="6"/>
+    <line x1="480" y1="335" x2="530" y2="380" stroke="#FFD6A5" stroke-width="6"/>
+    <line x1="452" y1="368" x2="452" y2="400" stroke="#2C3E50" stroke-width="7"/>
+    <line x1="468" y1="368" x2="468" y2="400" stroke="#2C3E50" stroke-width="7"/>
+    <path d="M 410 360 Q 470 370, 530 380" stroke="#8B4513" stroke-width="12" fill="none"/>
+    <ellipse cx="530" cy="380" rx="8" ry="12" fill="#DAA520" transform="rotate(15 530 380)"/>
+    <path d="M 455 315 Q 460 320, 465 315" stroke="#000" stroke-width="1.5" fill="none"/>
+  </g>
+  
+  <!-- Musician 6: Tall Girl with Zither -->
+  <g id="musician6">
+    <circle cx="560" cy="305" r="15" fill="#FFD6A5"/>
+    <path d="M 545 305 Q 540 295, 545 290 Q 560 285, 575 290 Q 580 295, 575 305" stroke="#654321" stroke-width="4" fill="none"/>
+    <circle cx="575" cy="295" r="4" fill="#FF69B4"/>
+    <circle cx="573" cy="293" r="2" fill="#FFD700"/>
+    <path d="M 560 320 L 535 375 L 585 375 Z" fill="#C8102E"/>
+    <ellipse cx="560" cy="345" rx="22" ry="32" fill="#4169E1"/>
+    <line x1="538" y1="345" x2="520" y2="365" stroke="#FFD6A5" stroke-width="6"/>
+    <line x1="582" y1="345" x2="600" y2="365" stroke="#FFD6A5" stroke-width="6"/>
+    <line x1="550" y1="375" x2="543" y2="405" stroke="#FFFFFF" stroke-width="7"/>
+    <line x1="570" y1="375" x2="577" y2="405" stroke="#FFFFFF" stroke-width="7"/>
+    <rect x="520" y="360" width="60" height="20" fill="#8B4513" rx="2"/>
+    <rect x="525" y="363" width="50" height="14" fill="#DEB887"/>
+    <line x1="530" y1="365" x2="530" y2="375" stroke="#FFD700" stroke-width="0.5"/>
+    <line x1="540" y1="365" x2="540" y2="375" stroke="#FFD700" stroke-width="0.5"/>
+    <line x1="550" y1="365" x2="550" y2="375" stroke="#FFD700" stroke-width="0.5"/>
+    <line x1="560" y1="365" x2="560" y2="375" stroke="#FFD700" stroke-width="0.5"/>
+    <line x1="570" y1="365" x2="570" y2="375" stroke="#FFD700" stroke-width="0.5"/>
+    <circle cx="600" cy="370" r="4" fill="#FFD6A5">
+      <animate attributeName="cy" values="370;365;370" dur="0.8s" repeatCount="indefinite"/>
+    </circle>
+    <path d="M 555 310 Q 560 315, 565 310" stroke="#000" stroke-width="1.5" fill="none"/>
+  </g>
+  
+  <!-- Musician 7: Man with Clarinet -->
+  <g id="musician7">
+    <circle cx="660" cy="320" r="15" fill="#FFD6A5"/>
+    <ellipse cx="660" cy="310" rx="18" ry="8" fill="#2D5016"/>
+    <rect x="652" y="305" width="16" height="6" fill="#654321"/>
+    <path d="M 670 308 Q 675 300, 678 295 Q 680 290, 678 285" stroke="#32CD32" stroke-width="2" fill="none"/>
+    <ellipse cx="660" cy="350" rx="20" ry="28" fill="#32CD32"/>
+    <rect x="650" y="335" width="20" height="30" fill="#DC143C"/>
+    <line x1="645" y1="345" x2="635" y2="340" stroke="#FFD6A5" stroke-width="6"/>
+    <line x1="675" y1="345" x2="685" y2="350" stroke="#FFD6A5" stroke-width="6"/>
+    <line x1="652" y1="378" x2="652" y2="410" stroke="#2C3E50" stroke-width="7"/>
+    <line x1="668" y1="378" x2="668" y2="410" stroke="#2C3E50" stroke-width="7"/>
+    <rect x="630" y="337" width="30" height="6" fill="#1a1a1a" rx="3"/>
+    <circle cx="640" cy="340" r="1.5" fill="#C0C0C0"/>
+    <circle cx="648" cy="340" r="1.5" fill="#C0C0C0"/>
+    <circle cx="656" cy="340" r="1.5" fill="#C0C0C0"/>
+    <ellipse cx="628" cy="340" rx="3" ry="4" fill="#DAA520"/>
+    <path d="M 655 325 Q 660 330, 665 325" stroke="#000" stroke-width="1.5" fill="none"/>
+  </g>
+  
+  <!-- Musician 8: Man with Drum -->
+  <g id="musician8">
+    <circle cx="740" cy="320" r="15" fill="#FFD6A5"/>
+    <ellipse cx="740" cy="310" rx="18" ry="8" fill="#654321"/>
+    <rect x="732" y="305" width="16" height="6" fill="#2D5016"/>
+    <circle cx="740" cy="305" r="3" fill="#4169E1"/>
+    <ellipse cx="740" cy="350" rx="20" ry="28" fill="#FFD700"/>
+    <rect x="730" y="335" width="20" height="30" fill="#8B4513"/>
+    <line x1="720" y1="345" x2="705" y2="335" stroke="#FFD6A5" stroke-width="6"/>
+    <line x1="760" y1="345" x2="775" y2="335" stroke="#FFD6A5" stroke-width="6"/>
+    <line x1="732" y1="378" x2="732" y2="410" stroke="#654321" stroke-width="7"/>
+    <line x1="748" y1="378" x2="748" y2="410" stroke="#654321" stroke-width="7"/>
+    <ellipse cx="740" cy="385" rx="25" ry="12" fill="#8B0000"/>
+    <ellipse cx="740" cy="373" rx="25" ry="8" fill="#DC143C"/>
+    <line x1="715" y1="373" x2="715" y2="385" stroke="#8B4513" stroke-width="2"/>
+    <line x1="765" y1="373" x2="765" y2="385" stroke="#8B4513" stroke-width="2"/>
+    <line x1="705" y1="335" x2="725" y2="370" stroke="#8B4513" stroke-width="3">
+      <animate attributeName="y2" values="370;375;370" dur="0.6s" repeatCount="indefinite"/>
+    </line>
+    <line x1="775" y1="335" x2="755" y2="370" stroke="#8B4513" stroke-width="3">
+      <animate attributeName="y2" values="370;375;370" dur="0.6s" repeatCount="indefinite" begin="0.3s"/>
+    </line>
+    <path d="M 735 325 Q 740 330, 745 325" stroke="#000" stroke-width="1.5" fill="none"/>
+  </g>
+  
+  <!-- Floating musical notes -->
+  <g id="music-notes" opacity="0.8">
+    <g transform="translate(120, 260)">
+      <circle cx="0" cy="0" r="5" fill="#2C3E50"/>
+      <ellipse cx="0" cy="0" rx="6" ry="5" fill="none" stroke="#2C3E50" stroke-width="1.5"/>
+      <line x1="6" y1="0" x2="6" y2="-22" stroke="#2C3E50" stroke-width="2"/>
+      <animate attributeName="opacity" values="0.8;0.3;0.8" dur="1.5s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="120,260; 120,240; 120,260" dur="3s" repeatCount="indefinite"/>
+    </g>
+    <g transform="translate(220, 250)">
+      <circle cx="0" cy="0" r="5" fill="#2C3E50"/>
+      <line x1="5" y1="0" x2="5" y2="-20" stroke="#2C3E50" stroke-width="2"/>
+      <path d="M 5,-20 Q 10,-18 8,-14" fill="#2C3E50"/>
+      <animate attributeName="opacity" values="0.6;0.9;0.6" dur="2s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="220,250; 220,230; 220,250" dur="2.5s" repeatCount="indefinite"/>
+    </g>
+    <g transform="translate(320, 265)">
+      <circle cx="0" cy="0" r="5" fill="#2C3E50"/>
+      <ellipse cx="0" cy="0" rx="6" ry="5" fill="none" stroke="#2C3E50" stroke-width="1.5"/>
+      <line x1="6" y1="0" x2="6" y2="-22" stroke="#2C3E50" stroke-width="2"/>
+      <animate attributeName="opacity" values="0.7;0.4;0.7" dur="1.8s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="320,265; 320,245; 320,265" dur="3.2s" repeatCount="indefinite"/>
+    </g>
+    <g transform="translate(410, 180)">
+      <circle cx="0" cy="0" r="6" fill="#DC143C"/>
+      <ellipse cx="0" cy="0" rx="7" ry="6" fill="none" stroke="#DC143C" stroke-width="1.5"/>
+      <line x1="7" y1="0" x2="7" y2="-25" stroke="#DC143C" stroke-width="2"/>
+      <animate attributeName="opacity" values="0.9;0.4;0.9" dur="1.3s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="410,180; 410,160; 410,180" dur="2.7s" repeatCount="indefinite"/>
+    </g>
+    <g transform="translate(510, 255)">
+      <circle cx="0" cy="0" r="5" fill="#2C3E50"/>
+      <line x1="5" y1="0" x2="5" y2="-20" stroke="#2C3E50" stroke-width="2"/>
+      <animate attributeName="opacity" values="0.5;0.8;0.5" dur="2.2s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="510,255; 510,235; 510,255" dur="2.8s" repeatCount="indefinite"/>
+    </g>
+    <g transform="translate(610, 270)">
+      <circle cx="0" cy="0" r="5" fill="#2C3E50"/>
+      <ellipse cx="0" cy="0" rx="6" ry="5" fill="none" stroke="#2C3E50" stroke-width="1.5"/>
+      <line x1="6" y1="0" x2="6" y2="-22" stroke="#2C3E50" stroke-width="2"/>
+      <path d="M 6,-22 Q 11,-20 9,-16" fill="#2C3E50"/>
+      <animate attributeName="opacity" values="0.8;0.5;0.8" dur="1.6s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="610,270; 610,250; 610,270" dur="3.5s" repeatCount="indefinite"/>
+    </g>
+    <g transform="translate(700, 260)">
+      <circle cx="0" cy="0" r="5" fill="#2C3E50"/>
+      <line x1="5" y1="0" x2="5" y2="-20" stroke="#2C3E50" stroke-width="2"/>
+      <path d="M 5,-20 Q 10,-18 8,-14" fill="#2C3E50"/>
+      <animate attributeName="opacity" values="0.7;0.9;0.7" dur="1.9s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="700,260; 700,240; 700,260" dur="3.1s" repeatCount="indefinite"/>
+    </g>
+    <g transform="translate(190, 275)">
+      <circle cx="0" cy="0" r="5" fill="#FF69B4"/>
+      <ellipse cx="0" cy="0" rx="6" ry="5" fill="none" stroke="#FF69B4" stroke-width="1.5"/>
+      <line x1="6" y1="0" x2="6" y2="-22" stroke="#FF69B4" stroke-width="2"/>
+      <animate attributeName="opacity" values="0.8;0.4;0.8" dur="1.7s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="190,275; 190,255; 190,275" dur="2.9s" repeatCount="indefinite"/>
+    </g>
+  </g>
+  
+  <text x="400" y="560" font-family="Georgia, serif" font-size="13" fill="#2C3E50" opacity="0.7" font-style="italic" text-anchor="middle">♪♫ Südtiroler Volksmusik ♫♪</text>
+  <text x="400" y="580" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50" text-anchor="middle" opacity="0.6">South Tyrol, Austria • Where Mountains Sing</text>
+</svg>
+        </div>
+
+        <!-- Toboggan Scene -->
+        <div id="toboggan-scene" class="scene">
+            <h2>🎿 Alpine Toboggan Tragedy 🎿</h2>
+            
+            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skyGradient2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E0F6FF;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="mountainGradient2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#D4E7F5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFFFFF;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="slopeGradient2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#F0F8FF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E6F3FF;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <rect width="800" height="600" fill="url(#skyGradient2)"/>
+  <path d="M 0 200 L 200 100 L 400 180 L 600 80 L 800 200 L 800 600 L 0 600 Z" fill="url(#mountainGradient2)" opacity="0.7"/>
+  <path d="M 0 280 L 150 180 L 350 240 L 550 160 L 750 260 L 800 600 L 0 600 Z" fill="url(#mountainGradient2)" opacity="0.85"/>
+  <path d="M 300 250 L 500 250 L 700 600 L 100 600 Z" fill="url(#slopeGradient2)"/>
+  
+  <circle cx="380" cy="300" r="2" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="420" cy="320" r="2.5" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="350" cy="380" r="3" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="450" cy="400" r="3.5" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="300" cy="450" r="4" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="500" cy="480" r="4" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="250" cy="520" r="5" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="550" cy="530" r="5" fill="#FFFFFF" opacity="0.6"/>
+  
+  <g id="tree1-tob" transform="translate(80, 500)">
+    <polygon points="0,-40 -15,-10 -10,-10 -20,20 20,20 10,-10 15,-10" fill="#2D5016"/>
+    <rect x="-3" y="20" width="6" height="15" fill="#4A3728"/>
+  </g>
+  <g id="tree2-tob" transform="translate(720, 520)">
+    <polygon points="0,-35 -12,-8 -8,-8 -16,18 16,18 8,-8 12,-8" fill="#2D5016"/>
+    <rect x="-3" y="18" width="6" height="12" fill="#4A3728"/>
+  </g>
+  <g id="tree3-tob" transform="translate(150, 420)">
+    <polygon points="0,-30 -10,-6 -7,-6 -14,15 14,15 7,-6 10,-6" fill="#2D5016"/>
+    <rect x="-2.5" y="15" width="5" height="10" fill="#4A3728"/>
+  </g>
+  <g id="tree4-tob" transform="translate(650, 440)">
+    <polygon points="0,-32 -11,-7 -8,-7 -15,16 15,16 8,-7 11,-7" fill="#2D5016"/>
+    <rect x="-2.5" y="16" width="5" height="11" fill="#4A3728"/>
+  </g>
+  
+  <g id="toboggan1-tob">
+    <animateTransform attributeName="transform" type="translate" values="380,260; 370,320; 340,400; 280,480; 280,480; 280,480" dur="6s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="scale" values="0.4; 0.7; 1.2; 1.6; 1.6; 1.6" dur="6s" repeatCount="indefinite" additive="sum"/>
+    <animateTransform attributeName="transform" type="rotate" values="0; 0; -90; -180; -270; -360" dur="6s" repeatCount="indefinite" additive="sum"/>
+    <ellipse cx="0" cy="0" rx="35" ry="8" fill="#C41E3A"/>
+    <ellipse cx="0" cy="0" rx="30" ry="6" fill="#E63946"/>
+    <path d="M -35 0 Q -38 -3, -40 -5" stroke="#8B0000" stroke-width="2" fill="none"/>
+    <path d="M 35 0 Q 38 -3, 40 -5" stroke="#8B0000" stroke-width="2" fill="none"/>
+    <circle cx="0" cy="-15" r="8" fill="#FFD6A5"/>
+    <ellipse cx="0" cy="-8" rx="10" ry="12" fill="#FF6B35"/>
+    <rect x="-3" y="-25" width="6" height="8" fill="#FF6B35" rx="3"/>
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;0;0;0" dur="6s" repeatCount="indefinite"/>
+      <ellipse cx="25" cy="5" rx="8" ry="4" fill="#2C3E50" transform="rotate(30)"/>
+      <line x1="15" y1="0" x2="25" y2="5" stroke="#FF6B35" stroke-width="3"/>
+    </g>
+  </g>
+  
+  <g id="fallen-rider-tob" opacity="0">
+    <animate attributeName="opacity" values="0;0;0;1;1;1" dur="6s" repeatCount="indefinite"/>
+    <g transform="translate(260, 500)">
+      <ellipse cx="0" cy="0" rx="18" ry="15" fill="#FF6B35" transform="rotate(-20)"/>
+      <circle cx="-12" cy="-8" r="12" fill="#FFD6A5"/>
+      <line x1="5" y1="8" x2="22" y2="18" stroke="#2C3E50" stroke-width="4"/>
+      <circle cx="15" cy="12" r="2" fill="#FF0000"/>
+      <circle cx="20" cy="16" r="2" fill="#FF0000"/>
+      <text x="15" y="-20" font-size="20" fill="#FFD700">*</text>
+      <text x="28" y="-10" font-size="18" fill="#FFD700">*</text>
+      <text x="20" y="-28" font-size="16" fill="#FFD700">*</text>
+    </g>
+  </g>
+  
+  <g id="toboggan2-tob">
+    <animateTransform attributeName="transform" type="translate" values="420,260; 430,320; 450,400; 480,500; 520,560" dur="6s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="scale" values="0.4; 0.7; 1.2; 1.7; 2.0" dur="6s" repeatCount="indefinite" additive="sum"/>
+    <ellipse cx="0" cy="0" rx="35" ry="8" fill="#1E3A8A"/>
+    <ellipse cx="0" cy="0" rx="30" ry="6" fill="#3B82F6"/>
+    <path d="M -35 0 Q -38 -3, -40 -5" stroke="#1E40AF" stroke-width="2" fill="none"/>
+    <path d="M 35 0 Q 38 -3, 40 -5" stroke="#1E40AF" stroke-width="2" fill="none"/>
+    <circle cx="0" cy="-15" r="8" fill="#FFD6A5"/>
+    <ellipse cx="0" cy="-8" rx="10" ry="12" fill="#10B981"/>
+    <rect x="-3" y="-25" width="6" height="8" fill="#10B981" rx="3"/>
+    <line x1="-10" y1="-30" x2="-15" y2="-40" stroke="#FFFFFF" stroke-width="1.5" opacity="0.6"/>
+    <line x1="10" y1="-30" x2="15" y2="-40" stroke="#FFFFFF" stroke-width="1.5" opacity="0.6"/>
+  </g>
+  
+  <g id="snowflakes-tob" opacity="0.8">
+    <circle cx="120" cy="100" r="2" fill="white"><animate attributeName="cy" values="100;600" dur="8s" repeatCount="indefinite"/></circle>
+    <circle cx="340" cy="50" r="2.5" fill="white"><animate attributeName="cy" values="50;600" dur="10s" repeatCount="indefinite"/></circle>
+    <circle cx="580" cy="80" r="2" fill="white"><animate attributeName="cy" values="80;600" dur="9s" repeatCount="indefinite"/></circle>
+    <circle cx="220" cy="150" r="2" fill="white"><animate attributeName="cy" values="150;600" dur="11s" repeatCount="indefinite"/></circle>
+    <circle cx="680" cy="120" r="2.5" fill="white"><animate attributeName="cy" values="120;600" dur="7s" repeatCount="indefinite"/></circle>
+    <circle cx="450" cy="30" r="2" fill="white"><animate attributeName="cy" values="30;600" dur="9.5s" repeatCount="indefinite"/></circle>
+    <circle cx="90" cy="200" r="2.5" fill="white"><animate attributeName="cy" values="200;600" dur="8.5s" repeatCount="indefinite"/></circle>
+    <circle cx="750" cy="60" r="2" fill="white"><animate attributeName="cy" values="60;600" dur="10.5s" repeatCount="indefinite"/></circle>
+  </g>
+  
+  <g id="music-notes-tob" opacity="0.7">
+    <g transform="translate(50, 150)">
+      <circle cx="0" cy="0" r="4" fill="#2C3E50"/>
+      <ellipse cx="0" cy="0" rx="5" ry="4" fill="none" stroke="#2C3E50" stroke-width="1"/>
+      <line x1="5" y1="0" x2="5" y2="-18" stroke="#2C3E50" stroke-width="1.5"/>
+      <animate attributeName="opacity" values="0.7;0.3;0.7" dur="2s" repeatCount="indefinite"/>
+    </g>
+    <g transform="translate(720, 180)">
+      <circle cx="0" cy="0" r="4" fill="#2C3E50"/>
+      <ellipse cx="0" cy="0" rx="5" ry="4" fill="none" stroke="#2C3E50" stroke-width="1"/>
+      <line x1="5" y1="0" x2="5" y2="-18" stroke="#2C3E50" stroke-width="1.5"/>
+      <path d="M 5,-18 Q 10,-16 8,-12" fill="#2C3E50"/>
+      <animate attributeName="opacity" values="0.5;0.8;0.5" dur="2.5s" repeatCount="indefinite"/>
+    </g>
+    <g transform="translate(100, 280)">
+      <circle cx="0" cy="0" r="3.5" fill="#2C3E50"/>
+      <line x1="4" y1="0" x2="4" y2="-16" stroke="#2C3E50" stroke-width="1.5"/>
+      <animate attributeName="opacity" values="0.6;0.4;0.6" dur="3s" repeatCount="indefinite"/>
+    </g>
+    <g transform="translate(680, 260)">
+      <circle cx="0" cy="0" r="3.5" fill="#2C3E50"/>
+      <line x1="4" y1="0" x2="4" y2="-16" stroke="#2C3E50" stroke-width="1.5"/>
+      <path d="M 4,-16 Q 9,-14 7,-10" fill="#2C3E50"/>
+      <animate attributeName="opacity" values="0.4;0.7;0.4" dur="2.8s" repeatCount="indefinite"/>
+    </g>
+  </g>
+  
+  <text x="30" y="230" font-family="Georgia, serif" font-size="11" fill="#2C3E50" opacity="0.6" font-style="italic">♪ Tiroler Volksmusik ♪</text>
+  
+  <text x="400" y="50" font-family="Georgia, serif" font-size="16" fill="#1a1a1a" text-anchor="middle" font-weight="bold">One tobogganer's tale</text>
+  <text x="400" y="75" font-family="Georgia, serif" font-size="13" fill="#2C3E50" text-anchor="middle">Down Alpine slopes the racers flew with glee,</text>
+  <text x="400" y="93" font-family="Georgia, serif" font-size="13" fill="#2C3E50" text-anchor="middle">Toboggans swift through snow so bright,</text>
+  <text x="400" y="111" font-family="Georgia, serif" font-size="13" fill="#2C3E50" text-anchor="middle">Then one rider wobbled and fell, a calamity—</text>
+  <text x="400" y="129" font-family="Georgia, serif" font-size="13" fill="#2C3E50" text-anchor="middle">Fracturing two tibia, a fibula. Almost good night!</text>
+  
+  <text x="400" y="560" font-family="Arial, sans-serif" font-size="14" fill="#2C3E50" text-anchor="middle" opacity="0.7">Austrian Alps • 47°21'56.3"N 11°58'53.2"E</text>
+</svg>
+        </div>
+
+        <div class="birthday-message">
+            <p><strong>🎉 Wishing you a spectacular birthday, Jack! 🎉</strong></p>
+            <p>May your year ahead be filled with Alpine adventures, joyful music, and hopefully fewer toboggan accidents! 🎿🎵</p>
+            <p><em>Have an amazing day filled with laughter and celebration!</em></p>
+        </div>
+    </div>
+    
+    <script>
+        const audio = document.getElementById('tyroleanMusic');
+        
+        audio.addEventListener('error', function(e) {
+            console.log('Audio error:', e);
+            if (audio.src.includes('dn720306')) {
+                audio.src = 'https://archive.org/download/lp_tyrolean-music-of-austria_various/disc1/02.01.%20Tirolerbuam%20%28The%20Tyrol%20Boys%29.mp3';
+                audio.load();
+            }
+        });
+        
+        audio.addEventListener('loadeddata', function() {
+            console.log('Audio loaded successfully');
+        });
+        
+        function showScene(sceneName) {
+            // Hide all scenes
+            document.querySelectorAll('.scene').forEach(scene => {
+                scene.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected scene
+            if (sceneName === 'musicians') {
+                document.getElementById('musicians-scene').classList.add('active');
+                document.querySelectorAll('.tab-button')[0].classList.add('active');
+            } else {
+                document.getElementById('toboggan-scene').classList.add('active');
+                document.querySelectorAll('.tab-button')[1].classList.add('active');
+            }
+        }
+        
+        // Create confetti effect
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.top = '-10px';
+            confetti.style.background = ['#FF6B6B', '#4ECDC4', '#FFD93D', '#95E1D3', '#F38181'][Math.floor(Math.random() * 5)];
+            confetti.style.animationDelay = Math.random() * 3 + 's';
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => {
+                confetti.remove();
+            }, 3000);
+        }
+        
+        // Add some confetti periodically
+        setInterval(createConfetti, 300);
+    </script>
+</body>
+</html>
